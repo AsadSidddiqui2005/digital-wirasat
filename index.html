@@ -29,6 +29,8 @@ header.top{border-bottom:1px solid var(--line);background:var(--bg);position:rel
 .bar{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
 .mark{font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center}
 .mark span{font-family:"Libre Caslon Text",serif;font-weight:400;color:var(--mute);font-size:15px}
+.getapp{flex:none;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:2px}.getapp:hover{opacity:.9}
+.bar{flex-wrap:nowrap}@media(max-width:700px){.bar{flex-wrap:wrap}.getapp{margin-left:auto}}
 nav.scroll{display:flex;gap:20px;margin-left:auto;white-space:nowrap;padding:8px 0}
 nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:10px 0}
 nav a:hover{color:var(--teal)}
@@ -120,8 +122,8 @@ footer p{max-width:none}
 <header class="top"><div class="wrap bar">
 <a class="mark" href="#top">Digital Wirasat <span>ڈیجیٹل وراثت</span></a>
 <nav class="scroll" aria-label="Sections">
-<a href="#allocator">Allocator</a><a href="#method">Method</a><a href="#valuation">Valuation</a><a href="#shariah">Shariah</a><a href="#women">Dowry &amp; mehr</a><a href="#law">Law</a><a href="#model">Business model</a><a href="#limits">Limits</a><a href="app/" style="color:var(--teal);font-weight:600">Get the app</a>
-</nav></div></header>
+<a href="#allocator">Allocator</a><a href="#method">Method</a><a href="#valuation">Valuation</a><a href="#shariah">Shariah</a><a href="#women">Dowry &amp; mehr</a><a href="#law">Law</a><a href="#model">Business model</a><a href="#limits">Limits</a>
+</nav><a class="getapp" href="app/">Get the app</a></div></header>
 
 <main id="top">
 <div class="wrap intro">

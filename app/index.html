@@ -86,12 +86,27 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 </head>
 <body>
 <div class="shell">
-<header><h1 id="ttl">Digital Wirasat</h1><button class="plan" id="planBtn" type="button">Free</button><button class="ghost" id="langBtn" type="button" style="min-height:36px;font-size:13px;padding:0 10px">اردو</button></header>
+<header><h1 id="ttl">Digital Wirasat</h1><button class="plan" id="planBtn" type="button">Free</button><button class="ghost" id="instBtn" type="button" style="min-height:36px;font-size:13px;padding:0 10px">Install</button><button class="ghost" id="langBtn" type="button" style="min-height:36px;font-size:13px;padding:0 10px">اردو</button></header>
 <main id="view"></main>
 </div>
 <nav class="tabs"><div id="tabs"></div></nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="lock" id="auth" style="justify-content:flex-start;overflow:auto;padding-top:calc(env(safe-area-inset-top) + 40px)"><div style="width:100%;max-width:400px">
+<h2>Digital Wirasat</h2><p class="mute">Plan, value and divide a family estate under Islamic and Pakistani law.</p>
+<div class="seg" id="aMode"><button type="button" data-v="signup" aria-pressed="true">Create account</button><button type="button" data-v="login" aria-pressed="false">Log in</button></div>
+<form id="aForm" novalidate>
+<div id="aNameW"><label for="aName">Full name</label><input id="aName" autocomplete="name"></div>
+<div style="margin-top:8px"><label for="aId">Email or mobile number</label><input id="aId" autocomplete="username" inputmode="email"></div>
+<div style="margin-top:8px"><label for="aPw">Password</label><input id="aPw" type="password" autocomplete="current-password"></div>
+<div id="aPw2W" style="margin-top:8px"><label for="aPw2">Confirm password</label><input id="aPw2" type="password" autocomplete="new-password"></div>
+<div id="aSectW" style="margin-top:8px"><label for="aSect">School of law</label><select id="aSect"><option value="sunni">Sunni (Hanafi)</option><option value="shia">Shia (Jafari)</option><option value="both">Not sure</option></select></div>
+<label id="aAgreeW" style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin-top:10px"><input type="checkbox" id="aAgree" style="width:20px;min-height:20px;flex:none"> I understand that Digital Wirasat gives indicative estimates, not legal advice or religious rulings.</label>
+<p id="aErr" style="color:var(--claret);font-size:14px;min-height:1.4em;margin:8px 0"></p>
+<button class="teal full" type="submit" id="aGo">Create account</button>
+</form>
+<p class="small" style="margin-top:14px">Your account and data are stored securely on this device. Cloud sync across devices comes with the partner launch.</p>
+</div></div>
 <div class="lock" id="lock"><h2>Digital Wirasat</h2><p class="mute" id="lockMsg">Enter your 4-digit PIN</p><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="teal" id="pinGo" type="button">Unlock</button></div>
 
 <script>
@@ -109,7 +124,7 @@ let lang='en';
 const t=s=>lang==='ur'&&UR[s]?UR[s]:s;
 
 /* ---------- state ---------- */
-const KEY='dw-app';
+let KEY='dw-app';
 const SAMPLE={plan:'free',sect:'sunni',
 assets:[["House / flat","Family house, Lahore (10 marla)",22000000,26000000],["Plot","Residential plot (5 marla)",8000000,10000000],["Vehicle","Car, 2018 sedan",3200000,3600000],["Gold","Gold jewellery, 10 tola 22k",3900000,4200000],["Bank / cash","Savings account balance",1500000,1500000]],
 lF:150000,lD:1200000,lM:500000,lB:0,lBH:false,
@@ -118,8 +133,9 @@ claims:[["Son (elder)","Renovation of family house",2500000,"Unclear","Yes"],["D
 bookings:[],reminders:[{d:'',txt:'Annual review of asset values',rep:'Yearly'}],
 nominee:{name:'',rel:'',phone:''},trusted:{name:'',rel:'',phone:''},pin:'',
 docsFree:3,qna:[],estates:['My estate'],sample:true};
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.assets)S=structuredClone(SAMPLE);
+let S=structuredClone(SAMPLE),USER=null;
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function loadUser(u){USER=u;KEY='dw-app:'+u.id;const s=LS.get(KEY);S=s&&s.assets?s:structuredClone(SAMPLE);if(u.sect&&!s)S.sect=u.sect;if(!s&&u.name)S.estates=[u.name.split(' ')[0]+"'s estate"]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const PRO=()=>S.plan!=='free';
 
@@ -267,6 +283,7 @@ function vBookings(){return `<h2>My consultations</h2>${S.bookings.length?S.book
 function vMore(){const L=[['plans','Plans and app benefits',PRO()?t(S.plan==='family'?'Family':'Premium')+' active':'Compare Free, Premium and Family'],['bookings','My consultations',S.bookings.length+' requests'],['vault','Document vault','Deeds, nikahnama, statements, receipts'],['contacts','Nominee and trusted contact','Who is told, and who can view'],['reminders','Reminders','Life-event and annual reviews'],['report','Estate report','Printable summary for the family and lawyer'],['security','PIN lock and data','Protect the app on this phone']];
 return `<h2>More</h2>${L.map(x=>`<button type="button" class="ghost full" data-go="${x[0]}" style="display:block;text-align:left;padding:12px;margin-bottom:8px;min-height:60px"><b>${x[1]}</b><div class="small" style="font-weight:400">${x[2]}</div></button>`).join('')}
 <p class="small">Digital Wirasat is a planning, documentation, valuation and awareness tool. Valuations are indicative estimates. It does not give legal advice or religious rulings, and it does not enforce anything.</p>
+<div class="card"><b>${esc(USER?.name||'')}</b><div class="small">${esc(USER?.ident||'')}</div><button class="ghost" type="button" id="logout" style="margin-top:8px">Log out</button></div>
 <p class="small"><a href="../">Open the website</a></p>`}
 
 function vPlans(){const R=[['Estate allocator, Sunni and Shia','y','y','y','y'],['Asset ranges and claims ledger','y','y','y','y'],['Works offline, on the home screen','n','y','y','y'],['Urdu interface','n','y','y','y'],['Consultation price','—','Full fee','20% off','20% off'],['Response time','—','Standard','24 hours','24 hours'],['Quick questions to experts','n','1','Unlimited','Unlimited'],['Document vault','n','3 files','Unlimited','Unlimited'],['Reminders and nominee alerts','n','y','y','y'],['PIN lock','n','n','y','y'],['Printable estate report','n','n','y','y'],['Estates managed','1','1','1','Up to 5'],['Family members sharing','n','n','n','Up to 6']];
@@ -338,6 +355,7 @@ if(id==='pr')window.print();
 if(id==='shr'){const txt=V.innerText;if(navigator.share)navigator.share({title:'Estate report',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>toast('Report copied'),()=>toast('Could not copy'))}
 if(id==='pinSave'){const v=$('pinSet').value;if(!/^\d{4}$/.test(v)){toast('Enter 4 digits');return}S.pin=v;render();toast('PIN set')}
 if(id==='pinOff'){S.pin='';render();toast('PIN removed')}
+if(id==='logout'){LS.set('dw-session',null);location.hash='home';location.reload()}
 if(id==='wipe'){const pl=S.plan;S=structuredClone(SAMPLE);S.plan=pl;render();toast('Sample family restored')}});
 V.addEventListener('input',e=>{const el=e.target;
 const it=el.closest('[data-i]');if(it&&el.dataset.k!==undefined){const arr=it.closest('#aList')?'assets':'claims',k=+el.dataset.k;S[arr][+it.dataset.i][k]=(arr==='assets'&&k>1)||(arr==='claims'&&k===2)?(+el.value||0):el.value;S.sample=false;save();if(el.tagName==='SELECT')render();else if(tab==='shares')settle();return}
@@ -358,12 +376,35 @@ $('planBtn').onclick=()=>go('plans');
 $('langBtn').onclick=()=>{lang=lang==='en'?'ur':'en';$('langBtn').textContent=lang==='en'?'اردو':'English';document.body.classList.toggle('ur',lang==='ur');render()};
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(VIEWS[k]&&k!==tab){tab=k;render()}});
 /* lock */
-if(S.pin){$('lock').classList.add('on');$('pinIn').focus()}
+/* auth */
+const hash=async(pw,salt)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let mode='signup';
+function setMode(m){mode=m;[...$('aMode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));['aNameW','aPw2W','aSectW','aAgreeW'].forEach(k=>$(k).style.display=m==='signup'?'':'none');$('aGo').textContent=m==='signup'?'Create account':'Log in';$('aPw').autocomplete=m==='signup'?'new-password':'current-password';$('aErr').textContent=''}
+$('aMode').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setMode(b.dataset.v)};
+$('aForm').onsubmit=async e=>{e.preventDefault();const err=m=>$('aErr').textContent=m;
+const ident=$('aId').value.trim().toLowerCase(),pw=$('aPw').value,users=LS.get('dw-users')||{};
+const okId=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ident)||/^(\+?92|0)?3\d{9}$/.test(ident.replace(/[\s-]/g,''));
+if(!okId)return err('Enter a valid email or Pakistani mobile number (03xx xxxxxxx).');
+if(mode==='signup'){const name=$('aName').value.trim();
+ if(name.length<2)return err('Enter your full name.');if(pw.length<8)return err('Password must be at least 8 characters.');if(pw!==$('aPw2').value)return err('Passwords do not match.');if(!$('aAgree').checked)return err('Please confirm you understand the estimates notice.');if(users[ident])return err('An account already exists. Log in instead.');
+ const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');users[ident]={id:Date.now().toString(36),name,ident,salt,hash:await hash(pw,salt),sect:$('aSect').value,made:today()};LS.set('dw-users',users)}
+else{const u=users[ident];if(!u||await hash(pw,u.salt)!==u.hash)return err('Email, number or password is incorrect.')}
+LS.set('dw-session',ident);start(users[ident]);if(mode==='signup')toast('Welcome, '+users[ident].name.split(' ')[0])};
+function start(u){loadUser(u);$('auth').classList.remove('on');if(S.pin){$('lock').classList.add('on');$('pinIn').focus()}allDocs().then(d=>{S._docs=d.length;render()});render()}
+/* install */
+let deferred=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instBtn').style.display='none';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{$('instBtn').style.display='none';toast('Installed on your home screen')});
+$('instBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),mac=/macintosh/i.test(navigator.userAgent)&&!('ontouchend' in document);
+$('sheetBody').innerHTML=`<div style="display:flex;align-items:center"><h2 style="flex:1">Install Digital Wirasat</h2><button class="x" type="button" id="shX" aria-label="Close">×</button></div>
+${ios?'<ol><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app opens full-screen from its icon.</li></ol>':mac?'<ol><li>In Safari, open the <b>File</b> menu (or the Share button).</li><li>Choose <b>Add to Dock</b>.</li><li>Open Digital Wirasat from the Dock like any app.</li></ol><p class="small">In Chrome or Edge, use the install icon at the right of the address bar.</p>':'<ol><li>Open the browser menu (⋮).</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm. The app opens full-screen from its icon.</li></ol>'}
+<p class="small">Once installed it works offline.</p>`;$('sheet').classList.add('on');$('shX').onclick=closeSheet};
 $('pinGo').onclick=()=>{if($('pinIn').value===S.pin){$('lock').classList.remove('on');$('pinIn').value=''}else{$('lockMsg').textContent='Incorrect PIN, try again';$('pinIn').value=''}};
 $('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinGo').click()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-allDocs().then(d=>{S._docs=d.length;render()});
-render();
+{const users=LS.get('dw-users')||{},cur=LS.get('dw-session');if(cur&&users[cur])start(users[cur]);else{setMode(Object.keys(users).length?'login':'signup');$('auth').classList.add('on')}}
 }
 </script>
 </body>
