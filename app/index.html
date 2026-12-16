@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d7680">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wirasat">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Digital Wirasat App</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191b);--paper:light-dark(#f5f3ef,#1d2225);--ink:light-dark(#1a1817,#ecebe7);--mute:light-dark(#5d5853,#a7a49e);--line:light-dark(#d9d4cc,#343b3f);--teal:light-dark(#0d7680,#4fb3bc);--claret:light-dark(#990f3d,#e36b8f);--soft:light-dark(#e9f4f5,#14282b);--warn:light-dark(#fbeef2,#2a1a20)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+[lang=ur] body,body.ur{font-family:"Noto Nastaliq Urdu","Libre Franklin",serif}
+.shell{max-width:560px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;border-inline:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;font-weight:800;margin:0;flex:1}
+.plan{font-size:12px;font-weight:600;border:1px solid var(--teal);color:var(--teal);padding:3px 8px;border-radius:2px;background:transparent;min-height:0}
+.plan.pro{background:var(--teal);color:#fff}
+main{flex:1;padding:16px 16px 100px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{background:none;border:0;color:var(--mute);font-size:12px;font-weight:600;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:0;padding:4px}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+nav.tabs button[aria-current=true]{color:var(--teal)}
+h2{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 12px}
+h3{font-size:16px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.small{font-size:13px;color:var(--mute)}
+.card{border:1px solid var(--line);padding:14px;margin-bottom:10px;background:var(--bg)}
+.card.soft{background:var(--soft);border-color:transparent}
+.card.warn{background:var(--warn);border-color:transparent;border-left:3px solid var(--claret)}
+.big{font-size:28px;font-weight:800;line-height:1.1}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:80px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:2px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+button.x{background:none;border:0;color:var(--mute);min-width:44px;padding:0;font-size:20px}
+button.full{width:100%}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;background:transparent;color:var(--ink);border:0;border-right:1px solid var(--line);border-radius:0;font-size:14px;padding:0 6px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.prog{height:8px;background:var(--paper);margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--teal)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check b{width:22px;height:22px;flex:none;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px}
+.check.done b{background:var(--teal);border-color:var(--teal);color:#fff}
+.check button{margin-left:auto;min-height:36px;font-size:13px;padding:0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.8em;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.bar .t{height:14px;background:var(--paper)}.bar .t i{display:block;height:100%;background:var(--teal)}
+.item{border:1px solid var(--line);padding:10px;margin-bottom:8px}
+.item .hd{display:flex;align-items:center;gap:8px}
+.item .hd b{flex:1}
+.pro-tag{font-size:11px;font-weight:600;color:#fff;background:var(--teal);padding:1px 6px;border-radius:2px;vertical-align:middle}
+.person{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+.av{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--teal);display:grid;place-items:center;font-weight:800}
+.price s{color:var(--mute);font-weight:400;margin-right:6px}
+.price b{color:var(--teal)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:3px solid var(--teal)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-size:14px;z-index:30;display:none;max-width:90vw}
+.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:center}
+.yes{color:var(--teal);font-weight:800}.no{color:var(--mute)}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
+.lock.on{display:flex}
+.lock input{max-width:200px;text-align:center;letter-spacing:8px;font-size:22px}
+.status{font-size:12px;font-weight:600;padding:2px 6px;border:1px solid var(--line);border-radius:2px}
+@media(prefers-reduced-motion:no-preference){.sheet.on>div{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}}
+@media print{nav.tabs,header,.noprint{display:none!important}.shell{border:0}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1 id="ttl">Digital Wirasat</h1><button class="plan" id="planBtn" type="button">Free</button><button class="ghost" id="langBtn" type="button" style="min-height:36px;font-size:13px;padding:0 10px">اردو</button></header>
+<main id="view"></main>
+</div>
+<nav class="tabs"><div id="tabs"></div></nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="lock" id="lock"><h2>Digital Wirasat</h2><p class="mute" id="lockMsg">Enter your 4-digit PIN</p><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="teal" id="pinGo" type="button">Unlock</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pk=v=>{const a=Math.abs(v);return (v<0?'−':'')+'PKR '+(a>=1e6?(a/1e6).toFixed(2)+'m':a>=1e3?Math.round(a/1e3)+'k':Math.round(a))};
+const pkr=v=>'PKR '+Math.round(v).toLocaleString('en-PK');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+
+/* ---------- i18n (key labels) ---------- */
+const UR={Home:'ہوم',Estate:'جائیداد',Shares:'حصے',Consult:'مشورہ',More:'مزید','Digital Wirasat':'ڈیجیٹل وراثت',Free:'مفت',Premium:'پریمیم',Family:'فیملی'};
+let lang='en';
+const t=s=>lang==='ur'&&UR[s]?UR[s]:s;
+
+/* ---------- state ---------- */
+const KEY='dw-app';
+const SAMPLE={plan:'free',sect:'sunni',
+assets:[["House / flat","Family house, Lahore (10 marla)",22000000,26000000],["Plot","Residential plot (5 marla)",8000000,10000000],["Vehicle","Car, 2018 sedan",3200000,3600000],["Gold","Gold jewellery, 10 tola 22k",3900000,4200000],["Bank / cash","Savings account balance",1500000,1500000]],
+lF:150000,lD:1200000,lM:500000,lB:0,lBH:false,
+h:{sp:'wife',w:1,so:2,da:1,fa:false,mo:true,br:1,si:0},
+claims:[["Son (elder)","Renovation of family house",2500000,"Unclear","Yes"],["Daughter","Dowry (jahez) at marriage",1000000,"Gift","No"]],
+bookings:[],reminders:[{d:'',txt:'Annual review of asset values',rep:'Yearly'}],
+nominee:{name:'',rel:'',phone:''},trusted:{name:'',rel:'',phone:''},pin:'',
+docsFree:3,qna:[],estates:['My estate'],sample:true};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.assets)S=structuredClone(SAMPLE);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const PRO=()=>S.plan!=='free';
+
+/* ---------- IndexedDB vault ---------- */
+let db;const dbp=new Promise(res=>{try{const r=indexedDB.open('dw-vault',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>res(null)}catch(e){res(null)}});
+const tx=(m)=>db.transaction('docs',m).objectStore('docs');
+const allDocs=()=>dbp.then(d=>d?new Promise(r=>{const q=tx('readonly').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}):[]);
+
+/* ---------- rules engine (same as website) ---------- */
+function H(){const h=S.h,n=v=>Math.max(0,Math.floor(+v||0));return {sp:h.sp,w:Math.min(4,Math.max(1,n(h.w))),so:n(h.so),da:n(h.da),fa:!!h.fa,mo:!!h.mo,br:n(h.br),si:n(h.si)}}
+function spS(h){const ch=h.so+h.da>0;return h.sp==='husband'?(ch?1/4:1/2):h.sp==='wife'?(ch?1/8:1/4):0}
+function sunni(h){const ch=h.so+h.da>0,sib=h.br+h.si,out={},fx={},notes=[];const sp=spS(h);if(sp)fx.sp=sp;
+if(h.mo){if(ch||sib>=2)fx.mo=1/6;else if(h.sp!=='none'&&h.fa){fx.mo=(1-sp)/3;notes.push('Mother takes one-third of the remainder after the spouse (Umariyyatain).')}else fx.mo=1/3}
+if(h.fa&&ch)fx.fa=1/6;if(h.da&&!h.so)fx.da=h.da===1?1/2:2/3;const out_=h.so||h.fa;
+if(h.si&&!out_&&!h.br&&!h.da)fx.si=h.si===1?1/2:2/3;
+let res=null;if(h.so)res={da:h.da,so:h.so};else if(h.fa)res={fa:1};else if(h.br&&!out_)res={br:h.br,si:h.si};else if(h.si&&h.da&&!out_)res={si:1};
+if(out_&&sib)notes.push('Brothers and sisters are excluded by '+(h.so?'a son':'the father')+'.');
+let tot=Object.values(fx).reduce((a,b)=>a+b,0),un=0;if(tot>1){for(const k in fx)fx[k]/=tot;notes.push('Shares exceed the estate; awl reduces each proportionally.');tot=1}
+const R=1-tot;Object.assign(out,fx);
+if(R>1e-9){if(res){if(res.so!==undefined){const u=2*res.so+res.da;out.so=R*2*res.so/u;out.da=R*res.da/u}else if(res.br!==undefined){const u=2*res.br+res.si;out.br=R*2*res.br/u;if(res.si)out.si=R*res.si/u}else if(res.fa)out.fa=(out.fa||0)+R;else if(res.si)out.si=(out.si||0)+R}
+else{const ks=Object.keys(fx).filter(k=>k!=='sp');if(ks.length){const t2=ks.reduce((a,k)=>a+fx[k],0);ks.forEach(k=>out[k]+=R*fx[k]/t2);notes.push('Remainder returned by radd; spouse excluded.')}else if(fx.sp){out.sp+=R;notes.push('Remainder returned to spouse in the absence of other heirs (verify).')}else un=R}}
+return {out,un,notes}}
+function shia(h){const ch=h.so+h.da>0,out={},notes=[];let un=0;const sp=spS(h);if(sp)out.sp=sp;const R0=1-sp;
+if(ch||h.fa||h.mo){if(h.br+h.si)notes.push('Siblings (second class) are excluded by children or parents.');
+ if(ch){if(h.fa)out.fa=1/6;if(h.mo)out.mo=1/6;const par=(out.fa||0)+(out.mo||0);
+  if(h.so){const R=R0-par,u=2*h.so+h.da;out.so=R*2*h.so/u;if(h.da)out.da=R*h.da/u}
+  else{let d=h.da===1?1/2:2/3;const left=R0-par;if(d>left){out.da=left;notes.push('No awl: the shortfall falls on the daughters.')}else{out.da=d;const R=left-d;if(R>1e-9){const t2=d+par;out.da+=R*d/t2;if(out.fa)out.fa+=R*(1/6)/t2;if(out.mo)out.mo+=R*(1/6)/t2;notes.push('Remainder returned by radd to daughters and parents.')}}}}
+ else{if(h.fa&&h.mo){const b=h.br>=2||(h.br===1&&h.si>=2)||h.si>=4;out.mo=b?1/6:1/3;out.fa=R0-out.mo}else if(h.mo)out.mo=R0;else out.fa=R0}}
+else if(h.br+h.si){const u=2*h.br+h.si;if(h.br)out.br=R0*2*h.br/u;if(h.si)out.si=R0*h.si/u}
+else if(h.sp==='husband')out.sp=1;else un=R0;
+return {out,un,notes}}
+const LBL={sp:()=>S.h.sp==='husband'?'Husband':'Wife',fa:()=>'Father',mo:()=>'Mother',so:()=>'Son',da:()=>'Daughter',br:()=>'Brother',si:()=>'Sister'};
+const cnt=(k,h)=>({sp:k==='sp'&&h.sp==='wife'?h.w:1,fa:1,mo:1,so:h.so,da:h.da,br:h.br,si:h.si}[k]);
+const frac=x=>{for(let d=1;d<=288;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9)return n+'/'+d}return (x*100).toFixed(2)+'%'};
+const rows=(r,h)=>['sp','fa','mo','so','da','br','si'].filter(k=>r.out[k]>1e-12).map(k=>({k,label:LBL[k](),n:cnt(k,h),f:r.out[k]}));
+function E(){const A=S.assets.map(a=>({t:a[0],d:a[1],lo:+a[2]||0,hi:Math.max(+a[3]||0,+a[2]||0)}));const lo=A.reduce((s,a)=>s+a.lo,0),hi=A.reduce((s,a)=>s+a.hi,0),mid=(lo+hi)/2;
+const ded=(+S.lF||0)+(+S.lD||0)+(+S.lM||0);const cap=Math.max(0,lo-ded)/3,bq=Math.min(+S.lB||0,cap);
+return {A,lo,hi,mid,ded,cap,bq,beq:+S.lB||0,dist:{lo:Math.max(0,lo-ded-bq),mid:Math.max(0,mid-ded-bq),hi:Math.max(0,hi-ded-bq)}}}
+
+/* ---------- partners (sample profiles) ---------- */
+const PARTNERS={
+lawyer:[{n:'Advocate A. Rahman',i:'AR',c:'Lahore',x:'Inheritance, succession certificates, inteqal',y:12,fee:5000,lang:'Urdu, English, Punjabi'},
+{n:'Advocate S. Naqvi',i:'SN',c:'Karachi',x:'Family law, Jafari succession, wills',y:9,fee:6000,lang:'Urdu, English'},
+{n:'Advocate F. Khan',i:'FK',c:'Islamabad',x:'Women\'s property rights, dispute mediation',y:15,fee:7500,lang:'Urdu, English, Pashto'},
+{n:'Advocate M. Qureshi',i:'MQ',c:'Online, nationwide',x:'Overseas Pakistanis, power of attorney, bank claims',y:7,fee:4000,lang:'Urdu, English'}],
+valuer:[{n:'R. Siddiqui, licensed valuer',i:'RS',c:'Lahore',x:'Residential houses, plots, DC and FBR rates',y:11,fee:15000,lang:'Urdu, English'},
+{n:'H. Malik, licensed valuer',i:'HM',c:'Karachi',x:'Flats, commercial property',y:8,fee:18000,lang:'Urdu, English'},
+{n:'Vehicle and gold desk',i:'VG',c:'Online',x:'Vehicle inspection, gold weighing and purity',y:5,fee:3000,lang:'Urdu'}],
+scholar:[{n:'Mufti (Hanafi) panel',i:'HP',c:'Online',x:'Hanafi faraid, hibah, wasiyyah',y:20,fee:2000,lang:'Urdu, Arabic'},
+{n:'Jafari fiqh panel',i:'JP',c:'Online',x:'Jafari inheritance, radd, widow\'s share',y:18,fee:2000,lang:'Urdu, Persian'}]};
+const DISC=.2;
+const TOPICS={lawyer:['Review my shares','Succession certificate','Inteqal (land mutation)','Draft or review a will','Family dispute / mediation','Bank or nominee claim'],valuer:['Value a house or flat','Value a plot','Value a vehicle','Gold weighing and purity'],scholar:['Confirm shares for my school','Dowry and hibah question','Bequest (wasiyyah) question','Unclear school of the deceased']};
+
+/* ---------- routing ---------- */
+const TABS=[['home','Home','<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'],['estate','Estate','<rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/>'],['shares','Shares','<path d="M12 3v18M4 7h16"/><path d="M4 7l-2 6h4zM20 7l-2 6h4z"/>'],['consult','Consult','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'],['more','More','<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>']];
+let tab=(location.hash||'#home').slice(1);if(!TABS.some(x=>x[0]===tab)&&!['vault','plans','reminders','contacts','report','security','bookings'].includes(tab))tab='home';
+function drawTabs(){$('tabs').innerHTML=TABS.map(([k,l,ic])=>`<button type="button" data-tab="${k}" aria-current="${tab===k||(k==='more'&&!TABS.some(x=>x[0]===tab))}"><svg viewBox="0 0 24 24">${ic}</svg>${t(l)}</button>`).join('')}
+function go(k){tab=k;history.replaceState(null,'','#'+k);render();scrollTo(0,0)}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)};
+
+/* ---------- views ---------- */
+function steps(){return [['Choose school of law',!!S.sect,'shares'],['Add at least 3 assets',S.assets.length>=3,'estate'],['Enter heirs',H().so+H().da+(H().sp!=='none')+H().fa+H().mo+H().br+H().si>0,'shares'],['Add a nominee and trusted contact',!!(S.nominee.name&&S.trusted.name),'contacts'],['Upload one document to the vault',(S._docs||0)>0,'vault'],['Book a lawyer review',S.bookings.some(b=>b.kind==='lawyer'),'consult']]}
+function vHome(){const e=E(),st=steps(),done=st.filter(s=>s[1]).length,next=(S.reminders||[]).filter(r=>r.d).sort((a,b)=>a.d.localeCompare(b.d))[0];
+return `<h2>${S.estates[0]?esc(S.estates[0]):'My estate'}</h2>
+${S.sample?'<p class="small">Showing an illustrative family. All values are estimates; replace them with your own.</p>':''}
+<div class="card"><div class="small">Distributable estate, estimated</div><div class="big">${pk(e.dist.mid)}</div><div class="small">range ${pk(e.dist.lo)} – ${pk(e.dist.hi)} · ${S.assets.length} assets · ${S.sect==='shia'?'Shia (Jafari)':S.sect==='both'?'Both schools':'Sunni (Hanafi)'}</div></div>
+<h3>Your plan, ${done} of ${st.length} steps</h3><div class="prog"><i style="width:${done/st.length*100}%"></i></div>
+${st.map(s=>`<div class="check${s[1]?' done':''}"><b>${s[1]?'✓':''}</b><span>${s[0]}</span>${s[1]?'':`<button class="ghost" data-go="${s[2]}" type="button">Start</button>`}</div>`).join('')}
+<h3>Upcoming</h3>
+${next?`<div class="card soft"><b>${esc(next.txt)}</b><div class="small">${esc(next.d)} · ${esc(next.rep)}</div></div>`:'<p class="mute">No reminders dated yet. <a href="#reminders" data-go="reminders">Set one</a>.</p>'}
+${S.bookings.length?`<div class="card"><b>${S.bookings.length} consultation request${S.bookings.length>1?'s':''}</b><div class="small">Latest: ${esc(S.bookings.at(-1).topic)} with ${esc(S.bookings.at(-1).who)}</div><button class="ghost" data-go="bookings" type="button" style="margin-top:8px">View</button></div>`:''}
+<div class="card ${PRO()?'soft':''}">${PRO()?`<b>${t(S.plan==='family'?'Family':'Premium')} member</b><p class="small" style="margin:4px 0 0">20% off consultations, priority response, unlimited vault, PIN lock and reports are active.</p>`:`<b>Get more with App Premium</b><p class="small">20% off every lawyer, valuer and scholar consultation, priority response within 24 hours, unlimited document vault, PIN lock and a full estate report.</p><button class="teal" data-go="plans" type="button">See plans</button>`}</div>`}
+
+const TYPES=["House / flat","Plot","Vehicle","Gold","Bank / cash","Savings certificates","Listed shares","Business interest","Other"];
+function vEstate(){const e=E();
+return `<h2>Assets and liabilities</h2><p class="small">Enter each value as a low and high estimate. Major assets should be confirmed by a licensed valuer.</p>
+<div id="aList">${S.assets.map((a,i)=>`<div class="item" data-i="${i}"><div class="hd"><select data-k="0" aria-label="Type" style="flex:1">${TYPES.map(x=>`<option${x===a[0]?' selected':''}>${x}</option>`).join('')}</select><button class="x" type="button" data-del="${i}" aria-label="Remove">×</button></div>
+<input data-k="1" value="${esc(a[1])}" placeholder="Description" aria-label="Description" style="margin:6px 0">
+<div class="g2" style="margin:0"><div><label>Low (PKR)</label><input data-k="2" type="number" min="0" step="50000" value="${a[2]}"></div><div><label>High (PKR)</label><input data-k="3" type="number" min="0" step="50000" value="${a[3]}"></div></div>
+${/House|Plot/.test(a[0])?`<button class="ghost" type="button" data-book="valuer" style="margin-top:8px;min-height:36px;font-size:13px">Get a licensed valuation</button>`:''}</div>`).join('')}</div>
+<div class="g2"><button class="ghost" type="button" id="addA">Add asset</button><button class="ghost" type="button" id="goldB">Gold estimator</button></div>
+<h3>Deductions before division</h3>
+<div class="g2"><div><label>Funeral costs</label><input id="lF" type="number" min="0" step="10000" value="${S.lF}"></div><div><label>Debts and loans</label><input id="lD" type="number" min="0" step="10000" value="${S.lD}"></div>
+<div><label>Unpaid mehr</label><input id="lM" type="number" min="0" step="10000" value="${S.lM}"></div><div><label>Bequest (wasiyyah)</label><input id="lB" type="number" min="0" step="10000" value="${S.lB}"></div></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="lBH" ${S.lBH?'checked':''} style="width:20px;min-height:20px"> Bequest is in favour of a legal heir</label>
+${e.beq>e.cap?`<div class="card warn" style="margin-top:10px">Bequest exceeds one-third of the net estate (${pkr(e.cap)}). It is capped; the excess needs the heirs' consent.</div>`:''}
+<div class="card soft" style="margin-top:12px"><div class="small">Gross ${pk(e.mid)} − deductions ${pk(e.ded+e.bq)} =</div><div class="big">${pk(e.dist.mid)}</div><div class="small">distributable, estimated</div></div>`}
+
+function shareTable(r,h,e,title){const rs=rows(r,h),per=[];rs.forEach(x=>{for(let i=0;i<x.n;i++)per.push({l:x.label+(x.n>1?' '+(i+1):''),f:x.f/x.n})});const mx=Math.max(...per.map(p=>p.f),1e-9);
+return `${title?`<h3>${title}</h3>`:''}<table><thead><tr><th>Heir</th><th>Each</th><th class="n">Mid-point</th></tr></thead><tbody>${rs.map(x=>`<tr><td>${x.label}${x.n>1?' × '+x.n:''}</td><td>${frac(x.f/x.n)}</td><td class="n"><b>${pk(e.dist.mid*x.f/x.n)}</b><div class="small">${pk(e.dist.lo*x.f/x.n)}–${pk(e.dist.hi*x.f/x.n)}</div></td></tr>`).join('')}${r.un>1e-9?`<tr><td>Unallocated</td><td>${frac(r.un)}</td><td class="n">${pk(e.dist.mid*r.un)}</td></tr>`:''}</tbody></table>
+<div style="margin:10px 0">${per.map(p=>`<div class="bar"><span>${p.l}</span><div class="t"><i style="width:${p.f/mx*100}%"></i></div><span class="n">${(p.f*100).toFixed(1)}%</span></div>`).join('')}</div>${r.notes.map(n=>`<p class="small">${n}</p>`).join('')}`}
+function vShares(){const h=H(),e=E(),r=S.sect==='shia'?shia(h):sunni(h),rs=rows(r,h);
+const num=(k,l)=>`<div><label>${l}</label><input data-h="${k}" type="number" min="0" max="20" value="${S.h[k]}"></div>`;
+return `<h2>Heirs and shares</h2>
+<div class="seg" id="sect">${[['sunni','Sunni (Hanafi)'],['shia','Shia (Jafari)'],['both','Not sure']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.sect===v}">${l}</button>`).join('')}</div>
+<div class="g2"><div><label>Spouse</label><select data-h="sp"><option value="none"${S.h.sp==='none'?' selected':''}>None</option><option value="wife"${S.h.sp==='wife'?' selected':''}>Wife</option><option value="husband"${S.h.sp==='husband'?' selected':''}>Husband</option></select></div>${num('w','Number of wives')}
+${num('so','Sons')}${num('da','Daughters')}
+<div><label>Father</label><select data-h="fa"><option value="">Deceased</option><option value="1"${S.h.fa?' selected':''}>Living</option></select></div><div><label>Mother</label><select data-h="mo"><option value="">Deceased</option><option value="1"${S.h.mo?' selected':''}>Living</option></select></div>
+${num('br','Full brothers')}${num('si','Full sisters')}</div>
+${S.sect==='both'?`<div class="card warn">Results differ by school. Record evidence of the deceased's school and ask a scholar.</div>${shareTable(sunni(h),h,e,'Sunni (Hanafi)')}${shareTable(shia(h),h,e,'Shia (Jafari)')}<button class="teal full" type="button" data-book="scholar">Ask a scholar which applies</button>`:shareTable(r,h,e,'')}
+<p class="small">Indicative shares on estimated values. Not a legal or religious ruling.</p>
+<button class="teal full" type="button" data-book="lawyer">Have a lawyer review these shares</button>
+<h3>Settlement view</h3><p class="small">Can one heir keep an asset and pay the others in cash?</p>
+<div class="g2"><div><label>Asset</label><select id="sA">${e.A.map((a,i)=>`<option value="${i}"${+S.sA===i?' selected':''}>${esc(a.d||a.t)}</option>`).join('')}</select></div><div><label>Heir who keeps it</label><select id="sH">${rs.map(x=>`<option value="${x.k}"${S.sH===x.k?' selected':''}>${x.label}</option>`).join('')}</select></div></div>
+<div id="settle"></div>
+<h3>Contributions, claims and gifts</h3><p class="small">Recorded claims only. They never change the shares above; they go to the lawyer for review.</p>
+<div id="cList">${S.claims.map((c,i)=>`<div class="item" data-i="${i}"><div class="hd"><input data-k="0" value="${esc(c[0])}" placeholder="Claimant" aria-label="Claimant"><button class="x" type="button" data-del="${i}" aria-label="Remove">×</button></div>
+<input data-k="1" value="${esc(c[1])}" placeholder="What for" aria-label="What for" style="margin:6px 0"><div class="g3"><div><label>Amount</label><input data-k="2" type="number" min="0" value="${c[2]}"></div><div><label>Intent</label><select data-k="3">${['Gift','Loan','Share of estate','Unclear'].map(x=>`<option${x===c[3]?' selected':''}>${x}</option>`).join('')}</select></div><div><label>Proof</label><select data-k="4"><option${c[4]==='Yes'?' selected':''}>Yes</option><option${c[4]==='No'?' selected':''}>No</option></select></div></div></div>`).join('')}</div>
+<button class="ghost full" type="button" id="addC">Add entry</button>
+${S.claims.some(c=>/dowry|jahez|wedding/i.test(c[1]))?'<div class="card soft" style="margin-top:10px"><b>About dowry.</b> Jahez is a lifetime gift (hibah), not a settlement of the daughter\'s share. Her share is unchanged unless a valid, documented, voluntary arrangement says otherwise.</div>':''}`}
+function settle(){const h=H(),e=E(),r=S.sect==='shia'?shia(h):sunni(h),rs=rows(r,h),a=e.A[+($('sA')?.value??0)],x=rs.find(y=>y.k===$('sH')?.value);const el=$('settle');if(!el)return;
+if(!a||!x){el.innerHTML='<p class="small">Add an asset and an heir.</p>';return}const v=(a.lo+a.hi)/2,s=e.dist.mid*x.f/x.n,d=v-s;
+el.innerHTML=`<table><tbody><tr><td>Asset value (mid)</td><td class="n">${pkr(v)}</td></tr><tr><td>Share of one ${x.label.toLowerCase()}</td><td class="n">${pkr(s)}</td></tr><tr><td><b>${d>0?'Cash owed to other heirs':'Still due to this heir'}</b></td><td class="n"><b>${pkr(Math.abs(d))}</b></td></tr></tbody></table>`}
+
+let ckind='lawyer';
+function price(fee){return PRO()?`<span class="price"><s>${pkr(fee)}</s><b>${pkr(fee*(1-DISC))}</b></span>`:`<span class="price">${pkr(fee)}</span>`}
+function vConsult(){return `<h2>Consult a professional</h2><p class="small">Book a lawyer, licensed valuer or Shariah scholar. Your estate summary can be shared with them in one tap.</p>
+<div class="seg" id="ck">${[['lawyer','Lawyers'],['valuer','Valuers'],['scholar','Scholars']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${ckind===v}">${l}</button>`).join('')}</div>
+${PRO()?'<div class="card soft"><b>Member price applied:</b> 20% off and priority response within 24 hours.</div>':'<div class="card"><b>App members save 20%</b> on every consultation and get a reply within 24 hours. <a href="#plans" data-go="plans">See plans</a></div>'}
+${PARTNERS[ckind].map((p,i)=>`<div class="person"><div class="av">${p.i}</div><div><b>${esc(p.n)}</b><div class="small">${esc(p.c)} · ${p.y} years · ${esc(p.lang)}</div><p style="margin:4px 0;font-size:14px">${esc(p.x)}</p><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${price(p.fee)}<span class="small">per session</span><button class="teal" type="button" data-pick="${i}" style="margin-left:auto">Book</button></div></div></div>`).join('')}
+<p class="small" style="margin-top:12px">Sample partner profiles. The partner network is not yet onboarded; names, fees and experience are illustrative estimates. Requests are saved on this device until partners are connected.</p>
+<h3>Quick question</h3><p class="small">Send a short written question to the ${ckind} desk. ${PRO()?'Unlimited for members.':'Free plan: 1 question.'}</p>
+<textarea id="qTxt" placeholder="For example: does a bank nominee become the owner of the account?"></textarea>
+<button class="ghost full" type="button" id="qGo" style="margin-top:8px">Send question</button>
+${S.qna.length?`<h3>Your questions</h3>${S.qna.map(q=>`<div class="item"><div class="hd"><b>${esc(q.txt)}</b><span class="status">Awaiting reply</span></div><div class="small">${esc(q.kind)} desk · ${esc(q.d)}</div></div>`).join('')}`:''}`}
+function bookSheet(kind,i){const p=PARTNERS[kind][i??0];const minD=today();
+$('sheetBody').innerHTML=`<div style="display:flex;align-items:center"><h2 style="flex:1">Book ${esc(p.n)}</h2><button class="x" type="button" id="shX" aria-label="Close">×</button></div>
+<label>Partner</label><select id="bP">${PARTNERS[kind].map((q,j)=>`<option value="${j}"${j===(i??0)?' selected':''}>${esc(q.n)}</option>`).join('')}</select>
+<div style="margin-top:8px"><label>Topic</label><select id="bT">${TOPICS[kind].map(x=>`<option>${x}</option>`).join('')}</select></div>
+<div class="g2" style="margin-top:8px"><div><label>Date</label><input id="bD" type="date" min="${minD}" value="${minD}"></div><div><label>Time</label><select id="bS">${['10:00','11:30','14:00','16:00','18:30'].map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+<label>Mode</label><div class="seg" id="bM"><button type="button" data-v="Video call" aria-pressed="true">Video</button><button type="button" data-v="Phone call" aria-pressed="false">Phone</button><button type="button" data-v="In person" aria-pressed="false">In person</button></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="bA" checked style="width:20px;min-height:20px"> Attach my estate summary and claims ledger</label>
+<label style="margin-top:8px">Note for the ${kind}</label><textarea id="bN" placeholder="Anything they should know"></textarea>
+<div class="card soft" style="margin-top:10px">Fee: <span id="bFee">${price(p.fee)}</span>${PRO()?' · Priority':''}<div class="small">Paid to the partner after confirmation. No payment is taken in the app.</div></div>
+<button class="teal full" type="button" id="bGo">Send request</button>`;
+$('sheet').classList.add('on');$('shX').onclick=closeSheet;
+$('bP').onchange=()=>{$('bFee').innerHTML=price(PARTNERS[kind][+$('bP').value].fee)};
+$('bM').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;[...$('bM').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('bGo').onclick=()=>{const q=PARTNERS[kind][+$('bP').value];S.bookings.push({kind,who:q.n,topic:$('bT').value,date:$('bD').value,time:$('bS').value,mode:$('bM').querySelector('[aria-pressed=true]').dataset.v,attach:$('bA').checked,note:$('bN').value,fee:PRO()?q.fee*(1-DISC):q.fee,priority:PRO(),made:today()});save();closeSheet();toast('Request saved. Pending partner confirmation.');if(tab==='home')render()}}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+
+function vBookings(){return `<h2>My consultations</h2>${S.bookings.length?S.bookings.map((b,i)=>`<div class="item"><div class="hd"><b>${esc(b.topic)}</b><span class="status">Pending</span></div><div class="small">${esc(b.who)} · ${esc(b.date)} ${esc(b.time)} · ${esc(b.mode)}${b.priority?' · Priority':''}</div><div class="small">Fee ${pkr(b.fee)}${b.attach?' · Estate summary attached':''}</div><button class="ghost" type="button" data-cancel="${i}" style="margin-top:8px;min-height:36px;font-size:13px">Cancel request</button></div>`).join(''):'<p class="mute">No requests yet.</p>'}<button class="teal full" type="button" data-go="consult">Book a consultation</button>`}
+
+function vMore(){const L=[['plans','Plans and app benefits',PRO()?t(S.plan==='family'?'Family':'Premium')+' active':'Compare Free, Premium and Family'],['bookings','My consultations',S.bookings.length+' requests'],['vault','Document vault','Deeds, nikahnama, statements, receipts'],['contacts','Nominee and trusted contact','Who is told, and who can view'],['reminders','Reminders','Life-event and annual reviews'],['report','Estate report','Printable summary for the family and lawyer'],['security','PIN lock and data','Protect the app on this phone']];
+return `<h2>More</h2>${L.map(x=>`<button type="button" class="ghost full" data-go="${x[0]}" style="display:block;text-align:left;padding:12px;margin-bottom:8px;min-height:60px"><b>${x[1]}</b><div class="small" style="font-weight:400">${x[2]}</div></button>`).join('')}
+<p class="small">Digital Wirasat is a planning, documentation, valuation and awareness tool. Valuations are indicative estimates. It does not give legal advice or religious rulings, and it does not enforce anything.</p>
+<p class="small"><a href="../">Open the website</a></p>`}
+
+function vPlans(){const R=[['Estate allocator, Sunni and Shia','y','y','y','y'],['Asset ranges and claims ledger','y','y','y','y'],['Works offline, on the home screen','n','y','y','y'],['Urdu interface','n','y','y','y'],['Consultation price','—','Full fee','20% off','20% off'],['Response time','—','Standard','24 hours','24 hours'],['Quick questions to experts','n','1','Unlimited','Unlimited'],['Document vault','n','3 files','Unlimited','Unlimited'],['Reminders and nominee alerts','n','y','y','y'],['PIN lock','n','n','y','y'],['Printable estate report','n','n','y','y'],['Estates managed','1','1','1','Up to 5'],['Family members sharing','n','n','n','Up to 6']];
+const c=v=>v==='y'?'<span class="yes">✓</span>':v==='n'?'<span class="no">—</span>':v;
+return `<h2>Plans</h2><p class="small">The app includes everything on the website, plus consultations, a vault and member savings.</p>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Website</th><th>App free</th><th>Premium</th><th>Family</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(x=>`<td>${c(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+${[['free','Free','PKR 0','Everything on the website, offline and in Urdu, with 3 vault files.'],['premium','Premium','PKR 1,499 / year','20% off consultations, 24-hour priority, unlimited vault, PIN lock and reports.'],['family','Family','PKR 2,499 / year','Premium for up to 6 family members and 5 estates.']].map(([k,n,p,d])=>`<div class="card${S.plan===k?' soft':''}"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1">${n}</b><b>${p}</b></div><p class="small" style="margin:6px 0 10px">${d}</p>${S.plan===k?'<span class="status">Current plan</span>':`<button class="${k==='free'?'ghost':'teal'}" type="button" data-plan="${k}">${k==='free'?'Switch to Free':'Activate (demo)'}</button>`}</div>`).join('')}
+<p class="small">Prices are assumptions from the business model. Payments are not yet connected; "Activate (demo)" unlocks the features on this device for evaluation.</p>`}
+
+function vVault(){return `<h2>Document vault</h2><p class="small">Stored only on this phone. ${PRO()?'Unlimited files.':'Free plan: up to 3 files.'}</p>
+<label for="vCat">Category</label><select id="vCat">${['Title deed / registry','Fard / inteqal','Nikahnama','CNIC / FRC','Bank statement','Receipt (claims proof)','Will','Other'].map(x=>`<option>${x}</option>`).join('')}</select>
+<label for="vFile" style="margin-top:8px">File</label><input type="file" id="vFile" accept="image/*,application/pdf">
+<div id="vList" style="margin-top:14px"><p class="small">Loading…</p></div>`}
+function drawVault(){allDocs().then(d=>{S._docs=d.length;const el=$('vList');if(!el)return;el.innerHTML=d.length?d.map(x=>`<div class="item"><div class="hd"><b>${esc(x.name)}</b><button class="x" type="button" data-vdel="${x.id}" aria-label="Delete">×</button></div><div class="small">${esc(x.cat)} · ${(x.size/1024).toFixed(0)} KB · ${esc(x.d)}</div><button class="ghost" type="button" data-vopen="${x.id}" style="margin-top:6px;min-height:36px;font-size:13px">Open</button></div>`).join(''):'<p class="mute">No documents yet.</p>'})}
+
+function vContacts(){const f=(o,k,l,ty='text')=>`<div><label>${l}</label><input data-c="${o}.${k}" type="${ty}" value="${esc(S[o][k])}"></div>`;
+return `<h2>Nominee and trusted contact</h2><p class="small">A bank nominee collects an account; the nominee is not the owner. Heirs still inherit by Shariah shares.</p>
+<h3>Nominee</h3><div class="g2">${f('nominee','name','Name')}${f('nominee','rel','Relationship')}${f('nominee','phone','Phone','tel')}</div>
+<h3>Trusted contact</h3><p class="small">Told where the vault and estate plan are kept, when you choose.</p><div class="g2">${f('trusted','name','Name')}${f('trusted','rel','Relationship')}${f('trusted','phone','Phone','tel')}</div>
+<button class="teal full" type="button" id="cSave">Save</button>`}
+
+function vReminders(){return `<h2>Reminders</h2><p class="small">Review your plan after a marriage, birth, death, property purchase or sale, and once a year.</p>
+${S.reminders.map((r,i)=>`<div class="item" data-r="${i}"><div class="hd"><input data-rk="txt" value="${esc(r.txt)}" aria-label="Reminder"><button class="x" type="button" data-rdel="${i}" aria-label="Remove">×</button></div><div class="g2" style="margin:6px 0 0"><div><label>Date</label><input data-rk="d" type="date" value="${esc(r.d)}"></div><div><label>Repeat</label><select data-rk="rep">${['Once','Monthly','Yearly'].map(x=>`<option${x===r.rep?' selected':''}>${x}</option>`).join('')}</select></div></div></div>`).join('')}
+<div class="g2"><button class="ghost" type="button" id="rAdd">Add reminder</button><button class="ghost" type="button" id="rLife">Add life events</button></div>
+<button class="ghost full" type="button" id="rNotif">Allow notifications on this phone</button>`}
+
+function vReport(){if(!PRO())return `<h2>Estate report</h2><div class="card">A printable report with assets, deductions, shares, claims and contacts, ready for the family and the lawyer.<br><br><button class="teal" type="button" data-go="plans">Available with Premium</button></div>`;
+const h=H(),e=E(),r=S.sect==='shia'?shia(h):sunni(h);
+return `<div class="noprint" style="display:flex;gap:8px;margin-bottom:12px"><button class="teal" type="button" id="pr">Print or save as PDF</button><button class="ghost" type="button" id="shr">Share</button></div>
+<h2>Estate report</h2><p class="small">Prepared ${today()} · ${S.sect==='shia'?'Shia (Jafari)':S.sect==='both'?'Both schools (Sunni shown)':'Sunni (Hanafi)'} · indicative estimates</p>
+<h3>Assets</h3><table><tbody>${e.A.map(a=>`<tr><td>${esc(a.d||a.t)}</td><td class="n">${pk(a.lo)}–${pk(a.hi)}</td></tr>`).join('')}<tr><td><b>Gross</b></td><td class="n"><b>${pk(e.lo)}–${pk(e.hi)}</b></td></tr></tbody></table>
+<h3>Deductions</h3><table><tbody><tr><td>Funeral</td><td class="n">${pkr(+S.lF||0)}</td></tr><tr><td>Debts</td><td class="n">${pkr(+S.lD||0)}</td></tr><tr><td>Unpaid mehr</td><td class="n">${pkr(+S.lM||0)}</td></tr><tr><td>Bequest (capped)</td><td class="n">${pkr(e.bq)}</td></tr></tbody></table>
+${shareTable(r,h,e,'Shares')}
+<h3>Claims for review</h3><table><tbody>${S.claims.map(c=>`<tr><td>${esc(c[0])}: ${esc(c[1])} (${esc(c[3])}, proof ${c[4]==='Yes'?'attached':'missing'})</td><td class="n">${pkr(+c[2]||0)}</td></tr>`).join('')}</tbody></table>
+<p class="small" style="margin-top:14px">Not legal advice or a religious ruling. To be reviewed by a lawyer, licensed valuer and scholar.</p>`}
+
+function vSecurity(){return `<h2>PIN lock and data</h2>${PRO()?`<label>4-digit PIN</label><input id="pinSet" type="password" inputmode="numeric" maxlength="4" value=""><div class="g2" style="margin-top:8px"><button class="teal" type="button" id="pinSave">${S.pin?'Change PIN':'Set PIN'}</button>${S.pin?'<button class="ghost" type="button" id="pinOff">Remove PIN</button>':''}</div>`:'<div class="card">PIN lock is a Premium feature. <a href="#plans" data-go="plans">See plans</a></div>'}
+<h3>Your data</h3><p class="small">Everything is stored on this phone only.</p><button class="ghost full" type="button" id="wipe">Restore the sample family</button>`}
+
+const VIEWS={home:vHome,estate:vEstate,shares:vShares,consult:vConsult,more:vMore,plans:vPlans,vault:vVault,contacts:vContacts,reminders:vReminders,report:vReport,security:vSecurity,bookings:vBookings};
+const TITLES={plans:'Plans',vault:'Vault',contacts:'Contacts',reminders:'Reminders',report:'Report',security:'Security',bookings:'Consultations'};
+function render(){$('view').innerHTML=VIEWS[tab]();drawTabs();$('ttl').textContent=t(TITLES[tab]||'Digital Wirasat');
+const pb=$('planBtn');pb.textContent=t(S.plan==='family'?'Family':S.plan==='premium'?'Premium':'Free');pb.classList.toggle('pro',PRO());
+if(tab==='shares')settle();if(tab==='vault')drawVault();save()}
+
+/* ---------- events ---------- */
+const V=$('view');
+V.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+const b=e.target.closest('[data-book]');if(b){ckind=b.dataset.book;bookSheet(ckind,0);return}
+const p=e.target.closest('[data-pick]');if(p){bookSheet(ckind,+p.dataset.pick);return}
+const pl=e.target.closest('[data-plan]');if(pl){S.plan=pl.dataset.plan;render();toast(S.plan==='free'?'Switched to Free':'Plan activated on this device (demo)');return}
+const sc=e.target.closest('#sect [data-v]');if(sc){S.sect=sc.dataset.v;render();return}
+const ck=e.target.closest('#ck [data-v]');if(ck){ckind=ck.dataset.v;render();return}
+const d=e.target.closest('[data-del]');if(d){const arr=d.closest('#aList')?'assets':'claims';S[arr].splice(+d.dataset.del,1);S.sample=false;render();return}
+const cn=e.target.closest('[data-cancel]');if(cn){S.bookings.splice(+cn.dataset.cancel,1);render();return}
+const rd=e.target.closest('[data-rdel]');if(rd){S.reminders.splice(+rd.dataset.rdel,1);render();return}
+const vd=e.target.closest('[data-vdel]');if(vd){tx('readwrite').delete(+vd.dataset.vdel).onsuccess=drawVault;return}
+const vo=e.target.closest('[data-vopen]');if(vo){const q=tx('readonly').get(+vo.dataset.vopen);q.onsuccess=()=>{const u=URL.createObjectURL(q.result.blob);window.open(u,'_blank')};return}
+const id=e.target.id;
+if(id==='addA'){S.assets.push(['Other','',0,0]);S.sample=false;render()}
+if(id==='addC'){S.claims.push(['','',0,'Unclear','No']);render()}
+if(id==='goldB')goldSheet();
+if(id==='qGo'){const v=$('qTxt').value.trim();if(!v)return;if(!PRO()&&S.qna.length>=1){toast('Free plan allows 1 question. Upgrade for unlimited.');return}S.qna.push({txt:v,kind:ckind,d:today()});render();toast('Question sent to the '+ckind+' desk')}
+if(id==='cSave'){toast('Contacts saved');render()}
+if(id==='rAdd'){S.reminders.push({d:'',txt:'New reminder',rep:'Once'});render()}
+if(id==='rLife'){['After a marriage in the family','After a birth in the family','After buying or selling property'].forEach(x=>S.reminders.push({d:'',txt:'Review plan: '+x.toLowerCase(),rep:'Once'}));render()}
+if(id==='rNotif'){if(!('Notification' in window)){toast('Notifications are not supported here');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notifications allowed':'Notifications not allowed'))}
+if(id==='pr')window.print();
+if(id==='shr'){const txt=V.innerText;if(navigator.share)navigator.share({title:'Estate report',text:txt}).catch(()=>{});else navigator.clipboard?.writeText(txt).then(()=>toast('Report copied'),()=>toast('Could not copy'))}
+if(id==='pinSave'){const v=$('pinSet').value;if(!/^\d{4}$/.test(v)){toast('Enter 4 digits');return}S.pin=v;render();toast('PIN set')}
+if(id==='pinOff'){S.pin='';render();toast('PIN removed')}
+if(id==='wipe'){const pl=S.plan;S=structuredClone(SAMPLE);S.plan=pl;render();toast('Sample family restored')}});
+V.addEventListener('input',e=>{const el=e.target;
+const it=el.closest('[data-i]');if(it&&el.dataset.k!==undefined){const arr=it.closest('#aList')?'assets':'claims',k=+el.dataset.k;S[arr][+it.dataset.i][k]=(arr==='assets'&&k>1)||(arr==='claims'&&k===2)?(+el.value||0):el.value;S.sample=false;save();if(el.tagName==='SELECT')render();else if(tab==='shares')settle();return}
+if(['lF','lD','lM','lB'].includes(el.id)){S[el.id]=+el.value||0;save();return}
+if(el.id==='lBH'){S.lBH=el.checked;render();return}
+if(el.dataset.h){const k=el.dataset.h;S.h[k]=k==='fa'||k==='mo'?!!el.value:k==='sp'?el.value:(+el.value||0);if(el.tagName==='SELECT')render();else{save();clearTimeout(V.t);V.t=setTimeout(()=>{const pos=el.dataset.h;render();V.querySelector(`[data-h="${pos}"]`)?.focus()},500)}return}
+if(el.id==='sA'||el.id==='sH'){S[el.id]=el.value;settle();save();return}
+if(el.dataset.c){const [o,k]=el.dataset.c.split('.');S[o][k]=el.value;save();return}
+const rr=el.closest('[data-r]');if(rr){S.reminders[+rr.dataset.r][el.dataset.rk]=el.value;save();return}});
+V.addEventListener('change',e=>{if(['lF','lD','lM','lB'].includes(e.target.id))render();
+if(e.target.id==='vFile'){const f=e.target.files[0];if(!f)return;allDocs().then(d=>{if(!PRO()&&d.length>=3){toast('Free plan holds 3 files. Upgrade for unlimited.');return}if(!db){toast('Storage not available');return}tx('readwrite').add({name:f.name,size:f.size,cat:$('vCat').value,d:today(),blob:f}).onsuccess=()=>{toast('Saved to vault');drawVault()}})}});
+function goldSheet(){$('sheetBody').innerHTML=`<div style="display:flex;align-items:center"><h2 style="flex:1">Gold estimator</h2><button class="x" type="button" id="shX" aria-label="Close">×</button></div>
+<div class="g3"><div><label>Tola</label><input id="gT" type="number" value="10" step="0.1"></div><div><label>Karat</label><select id="gK"><option>24</option><option selected>22</option><option>21</option><option>18</option></select></div><div><label>Rate / tola 24k</label><input id="gR" type="number" value="440000" step="1000"></div></div>
+<p class="big" id="gV" style="margin:12px 0 4px"></p><p class="small">1 tola ≈ 11.66 g. The rate is an assumption; enter today's published rate.</p><button class="teal full" type="button" id="gAdd">Add as asset</button>`;
+$('sheet').classList.add('on');const val=()=>Math.round((+$('gT').value||0)*(+$('gK').value)/24*(+$('gR').value||0));const up=()=>$('gV').textContent=pkr(val());up();
+['gT','gK','gR'].forEach(k=>$(k).oninput=up);$('shX').onclick=closeSheet;$('gAdd').onclick=()=>{const v=val();S.assets.push(['Gold',`Gold, ${$('gT').value} tola ${$('gK').value}k`,Math.round(v*.95),v]);S.sample=false;closeSheet();render()}}
+$('planBtn').onclick=()=>go('plans');
+$('langBtn').onclick=()=>{lang=lang==='en'?'ur':'en';$('langBtn').textContent=lang==='en'?'اردو':'English';document.body.classList.toggle('ur',lang==='ur');render()};
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(VIEWS[k]&&k!==tab){tab=k;render()}});
+/* lock */
+if(S.pin){$('lock').classList.add('on');$('pinIn').focus()}
+$('pinGo').onclick=()=>{if($('pinIn').value===S.pin){$('lock').classList.remove('on');$('pinIn').value=''}else{$('lockMsg').textContent='Incorrect PIN, try again';$('pinIn').value=''}};
+$('pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinGo').click()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+allDocs().then(d=>{S._docs=d.length;render()});
+render();
+}
+</script>
+</body>
+</html>
